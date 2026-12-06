@@ -1,278 +1,661 @@
 <!DOCTYPE html>
-<html>
-<title>curriculum vitae</title>
-<link rel="icon" href="favicon.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto'>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style>
-html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif}
-footer.w3-container.w3-teal.w3-center.w3-margin-top a {
-    margin-left: 5px;
-}
-</style>
-<body class="w3-light-grey">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Kamal Hossen - Senior Software Engineer Laravel </title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .hero-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-primary-custom {
+            background-color: #10b981;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            background-color: #059669;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+        }
+        .service-card, .expertise-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .service-card:hover, .expertise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: #cbd5e1;
+        }
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: #ecfdf5;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .tech-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+            margin: 5px;
+            border: 1px solid #e2e8f0;
+        }
+        .contact-section {
+            background: #0f172a;
+            color: white;
+            border-radius: 20px;
+        }
+        footer {
+            background: #090d16;
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+        
+        
+        /* Back to Top Button Styling */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            width: 45px;
+            height: 45px;
+            border: none;
+            outline: none;
+            background-color: #198754; /* Apnar theme-er green color */
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            
+            /* Initially hidden & animation setup */
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        #backToTopBtn:hover {
+            background-color: #146c43;
+            transform: translateY(-5px); /* Hover korle ektu upore uthbe */
+        }
+        
+        /* Button active class when scrolled */
+        #backToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        
+        #chatbase-bubble-window, 
+        #chatbase-bubble-button,
+        iframe[src*="chatbase.co"] {
+            bottom: 180px !important; /* Apnar proyojon moto 80px, 90px ba 100px bariy-komiye nite paren */
+            right: 20px !important;
+            z-index: 9999 !important;
+        }
+        
+        .stat-time-heading {
+            font-size: 1.15rem;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-time-heading {
+                font-size: 1.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
 
-<!-- Page Container -->
-<div class="w3-content w3-margin-top" style="max-width:1400px;">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark fs-4" href="https://devkamalhossen.online/">
+                <span class="text-success">Md.</span> Kamal Hossen
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#solutions">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#techstack">Tech Stack</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#expertise">Expertise</a></li>
+                    <!-- Header Navigation - Existing Menu -->
+                    <li class="nav-item">
+                        <a class="nav-link text-white ms-2" href="https://github.com/devkamalhossen" target="_blank" title="GitHub Profile">
+                            <i class="fab fa-github fs-5 text-success"></i> <span class="d-lg-none">GitHub</span>
+                        </a>
+                    </li>
+                    <li class="nav-item"><a class="btn btn-primary-custom btn-sm text-white" href="#contact">Hire Me</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-  <!-- The Grid -->
-  <div class="w3-row-padding">
-  
-    <!-- Left Column -->
-    <div class="w3-third">
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <span class="hero-badge mb-3 d-inline-block">
+                        <i class="fas fa-circle text-success me-1" style="font-size: 8px;"></i> Available for International Projects
+                    </span>
+                    <h1 class="fw-extrabold mb-4 lh-tight">
+                        <span class="fs-3 text-white text-nowrap d-block mb-1">Senior Software Engineer Laravel</span>
+                        <span class="fs-3 text-white text-nowrap d-block">SaaS & Backend Architect</span>
+                    </h1>
+            
+                    <p class="lead text-slate-300 mb-5 text-secondary fw-semibold">
+                        Building scalable SaaS, ERP, Fintech & Multivendor Platforms with Laravel, REST APIs, MySQL & Filament - 15+ production projects delivered over 5+ years.
+                    </p>
+               
+                    
+                    <div class="d-flex flex-row align-items-center gap-2 gap-md-3">
+                        <a href="#contact" class="btn btn-primary-custom btn-lg px-3 px-md-4 py-2 fs-6">Start a Project</a>
+                        <!--<a href="#solutions" class="btn btn-outline-light btn-lg px-3 px-md-4 py-2 fs-6">Explore Solutions</a>-->
+                        <a href="Md_Kamal_Hossen_CV.pdf" download="Md_Kamal_Hossen_CV.pdf" class="btn btn-outline-light btn-lg px-3 px-md-4 py-2 fs-6">
+                            <i class="fas fa-download me-1"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="p-4 bg-slate-800 rounded-4 border border-slate-700 shadow-lg" style="background: #1e293b;">
+                        <div class="d-flex align-items-center mb-4 text-start">
+                            <img src="me.png" alt="Md. Kamal Hossen - Senior Software Engineer" class="rounded-circle me-3 border border-white border-2" style="width: 50px; height: 50px; object-fit: cover; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+                            <div>
+                                <h5 class="mb-0 text-white fw-bold">Md. Kamal Hossen</h5>
+                                <p class="text-success small mb-0">Senior Software Engineer</p>
+                            </div>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="row text-start g-3 mt-2">
+                            <div class="col-6">
+                                <h3 class="text-white fw-bold mb-0">5+</h3>
+                                <p class="text-white-50 small mb-0">Years Experience</p>
+                            </div>
+                            <div class="col-6">
+                                <h3 class="text-white fw-bold mb-0">15+</h3>
+                                <p class="text-white-50 small mb-0">Production Projects</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="py-5 bg-white border-bottom">
+        <div class="container">
+            <div class="row g-3 g-md-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card h-100 p-2 p-md-3">
+                        <h2 class="text-success fw-bold mb-1 fs-3 fs-md-2">5+ Years</h2>
+                        <p class="text-muted mb-0 fw-medium small">Engineering Excellence</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card h-100 p-2 p-md-3">
+                        <h2 class="text-success fw-bold mb-1 fs-3 fs-md-2">10+ Domains</h2>
+                        <p class="text-muted mb-0 fw-medium small">Enterprise Solutions</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card h-100 p-2 p-md-3">
+                        <h2 class="text-success fw-bold mb-1 fs-3 fs-md-2">Clean Code</h2>
+                        <p class="text-muted mb-0 fw-medium small">Scalable & Secure</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card h-100 p-2 p-md-3 d-flex flex-column justify-content-center">
+                        <h2 class="text-success fw-bold mb-1 stat-time-heading">
+                            10 AM – 12 AM <span class="d-block d-sm-inline fs-6 fw-normal text-success">(UTC+6)</span>
+                        </h2>
+                        <p class="text-muted mb-0 fw-medium small">Flexible Working Hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Solutions -->
+    <section id="solutions" class="py-5">
+        <div class="container py-4">
+            <div class="text-center max-w-2mx mx-auto mb-5">
+                <h6 class="text-success text-uppercase fw-bold tracking-wider">What I Build</h6>
+                <h2 class="fw-bold display-6">Enterprise Systems & High-End Solutions</h2>
+                <p class="text-muted">Specialized architecture built to scale your business globally.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Falcon Solution BD -->
+               <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-users-cog"></i></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">ClientPulse CRM</h4>
+                            <a href="https://www.codester.com/items/74925/clientpulse-laravel-crm" target="_blank" rel="noopener noreferrer" class="text-success small text-decoration-none fw-bold">
+                                Live Demo <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">
+                            A comprehensive CRM platform for managing clients, projects, invoices, payments, expenses, and sales activities through role-based workspaces. Features a multilingual SPA landing page with English, Bengali, and Arabic language support, including RTL layout.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-hard-hat"></i></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">Falcon Solution BD</h4>
+                            <a href="https://falconsolutionbd.com/" target="_blank" class="text-success small text-decoration-none fw-bold">Live Link <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Innovative flooring and construction chemical solutions platform optimized with seamless user flows, bug fixes, and performance enhancements.</p>
+                    </div>
+                </div>
+              
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-globe"></i></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">Advento Agency</h4>
+                            <a href="https://adventoagency.com/" target="_blank" class="text-success small text-decoration-none fw-bold">Live Link <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">A sleek, fully responsive agency website built from scratch featuring fast load times, modern UI layout, and clean frontend integration.</p>
+                    </div>
+                </div>
+                  
+           
+            
+              
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-wallet"></i></div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">FinTech Platform</h4>
+                            <a href="https://devkamalhossen.online/shohozpay/admin/login" target="_blank" rel="noopener noreferrer" class="text-success small text-decoration-none fw-bold">
+                                Live Demo <i class="fas fa-external-link-alt ms-1"></i>
+                            </a>
+                        </div>
+                        <p class="text-muted mb-0">
+                            An API-driven digital financial platform inspired by mobile banking services like bKash. Developed the Laravel backend and RESTful APIs to support user accounts, digital wallets, money transfers, transactions, KYC verification, and financial operations, with a Flutter-based mobile frontend developed separately.
+                        </p>
+                    </div>
+                </div>
+              
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box" style="background: rgba(247, 147, 26, 0.15); color: #f7931a;">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">Cryptocurrency</h4>
+                            <a href="https://ifxbit.com/en" target="_blank" class="text-success small text-decoration-none fw-bold">Live Link <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Advanced digital asset trading platform featuring secure wallet management, live market price tracking, high-frequency transactions, and robust user authentication for global crypto traders.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box" style="background: rgba(239, 68, 68, 0.15); color: #ef4444;">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h4 class="fw-bold mb-0">Food Delivery</h4>
+                            <a href="https://devkamalhossen.online/food-delivery/" target="_blank" class="text-success small text-decoration-none fw-bold">Live Link <i class="fas fa-external-link-alt ms-1"></i></a>
+                        </div>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">A feature-rich online food ordering and delivery web application featuring interactive menus, restaurant cataloging, cart management, and seamless order tracking for users.</p>
+                    </div>
+                </div>
+            
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-cloud"></i></div>
+                        <h4 class="fw-bold mb-3">SaaS Platforms</h4>
+                        <p class="text-muted">Multi-tenant cloud architectures with subscription billing, role-based controls, and seamless API integrations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-cogs"></i></div>
+                        <h4 class="fw-bold mb-3">ERP Systems</h4>
+                        <p class="text-muted">Comprehensive business resource planning tools handling operations, human resources, accounting, and resource workflows.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-store"></i></div>
+                        <h4 class="fw-bold mb-3">Multivendor E-Commerce</h4>
+                        <p class="text-muted">Advanced marketplaces with individual vendor panels, automated commission structures, and secure checkouts.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-boxes"></i></div>
+                        <h4 class="fw-bold mb-3">Inventory & POS Systems</h4>
+                        <p class="text-muted">Real-time stock monitoring, barcode scanning capabilities, multi-outlet tracking, and fast point-of-sale invoicing.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
+                        <h4 class="fw-bold mb-3">LMS & SMS</h4>
+                        <p class="text-muted">Feature-rich Learning Management Systems with course streaming, quizzes, and School Management Systems (SMS).</p>
+                    </div>
+                </div>
+                
+             
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-comments"></i></div>
+                        <h4 class="fw-bold mb-3">Real-time Chatting Systems</h4>
+                        <p class="text-muted">Instant messaging infrastructures supporting direct chats, media sharing, and broadcast channels with high concurrency.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-users"></i></div>
+                        <h4 class="fw-bold mb-3">Community Systems</h4>
+                        <p class="text-muted">Engaging social network forums, profile management, discussion boards, and interactive community ecosystems.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-building"></i></div>
+                        <h4 class="fw-bold mb-3">Real Estate | C&F Systems</h4>
+                        <p class="text-muted">Real Estate: Property listings, client management, property details, and sales workflows. C&F: Shipment management, customs documentation, costing, and operational tracking.</p>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="fas fa-hotel"></i></div>
+                        <h4 class="fw-bold mb-3">Hotel Booking System</h4>
+                        <p class="text-muted">Room availability, online bookings, customer management, payments, and reservation management.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="techstack" class="py-5 bg-white border-top border-bottom">
+        <div class="container py-4 text-center">
+            <h6 class="text-success text-uppercase fw-bold tracking-wider">Technology Stack</h6>
+            <h2 class="fw-bold display-6 mb-5">Powered By Modern & Robust Technologies</h2>
+            <div class="d-flex flex-wrap justify-content-center gap-2 max-w-3xl mx-auto">
+                <span class="tech-badge"><i class="fab fa-php text-primary me-1"></i> PHP / Laravel</span>
+                <span class="tech-badge"><i class="fas fa-database text-warning me-1"></i> MySQL / Eloquent ORM</span>
+                <span class="tech-badge"><i class="fas fa-server text-info me-1"></i> REST APIs & Sanctum</span>
+                <span class="tech-badge"><i class="fas fa-shield-alt text-success me-1"></i> Filament PHP Admin</span>
+                <span class="tech-badge"><i class="fab fa-js text-warning me-1"></i> JavaScript (ES6+)</span>
+                <span class="tech-badge"><i class="fas fa-terminal text-dark me-1"></i>WebSockets & Pusher (Real-time)</span>
+                <span class="tech-badge"><i class="fab fa-bootstrap text-purple me-1" style="color: #7952b3;"></i> Bootstrap & Tailwind CSS</span>
+                <span class="tech-badge"><i class="fab fa-docker text-primary me-1"></i> Docker & Docker Compose</span>
+                <span class="tech-badge"><i class="fab fa-linux text-dark me-1"></i> Linux / Ubuntu Server</span>
+                <span class="tech-badge"><i class="fab fa-git-alt text-danger me-1"></i> Git / GitLab CI/CD</span>
+                <span class="tech-badge"><i class="fab fa-vuejs text-success me-1"></i> Vue 3 / Alpine.js</span>
+            </div>
+        </div>
+    </section>
     
-      <div class="w3-white w3-text-grey w3-card-4">
-        <div class="w3-display-container">
-          <img src="me.jpg" style="width:100%" alt="Avatar">
-          <div class="w3-display-bottomleft w3-container w3-text-black">
-            <h2 style="color:#ffffff">Md.Kamal Hossen</h2>
-          </div>
+    <!-- Expertise SPA Section -->
+    <section id="expertise" class="py-5 bg-light border-top">
+        <div class="container py-4">
+            <div class="text-center max-w-2mx mx-auto mb-5">
+                <h6 class="text-success text-uppercase fw-bold tracking-wider">Core Competencies</h6>
+                <h2 class="fw-bold display-6">Backend Architecture & API Expertise</h2>
+                <p class="text-muted">Specialized technical skills focused on building secure, robust, and scalable enterprise applications.</p>
+            </div>
+            
+            <div class="row g-4">
+                
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                        <h4 class="fw-bold mb-3">Strategy & Business Growth</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Analyzing client requirements first to plan monetization, Google ranking, and zero-issue production scalability.</p>
+                    </div>
+                </div>
+                
+                
+                <!-- Expertise Item 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-server"></i></div>
+                        <h4 class="fw-bold mb-3">REST APIs & Laravel Sanctum</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Designing secure, token-based authentication systems, high-performance endpoints, and scalable API architectures for modern web & mobile apps.</p>
+                    </div>
+                </div>
+
+                <!-- Expertise Item 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-database"></i></div>
+                        <h4 class="fw-bold mb-3">MySQL Database Architecture</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Structuring optimized relational schemas, complex Eloquent ORM relationships, indexing, and high-load query performance tuning.</p>
+                    </div>
+                </div>
+
+                <!-- Expertise Item 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                        <h4 class="fw-bold mb-3">Filament PHP Dashboards</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Building lightning-fast administrative panels, custom table resources, action configurations, and role-based access control systems.</p>
+                    </div>
+                </div>
+
+                <!-- Expertise Item 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-network-wired"></i></div>
+                        <h4 class="fw-bold mb-3">Scalable SaaS Platforms</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Developing multi-tenant cloud structures, automated subscription billing cycles, and secure data isolation workflows.</p>
+                    </div>
+                </div>
+
+                <!-- Expertise Item 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-code-branch"></i></div>
+                        <h4 class="fw-bold mb-3">Git, CI/CD & Deployment</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Managing source control versions via GitHub/GitLab, automated deployment pipelines, and cPanel/VPS server management.</p>
+                    </div>
+                </div>
+
+                <!-- Expertise Item 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="expertise-card">
+                        <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+                        <h4 class="fw-bold mb-3">Responsive Frontends & UI</h4>
+                        <p class="text-muted mb-0" style="color: #94a3b8 !important;">Integrating clean Bootstrap and Tailwind layouts, JavaScript components, and mobile-first responsive design standards.</p>
+                    </div>
+                </div>
+                
+                
+
+            </div>
         </div>
-        <div class="w3-container">
-          <p><i class="fa fa-briefcase fa-fw w3-margin-right w3-large w3-text-teal"></i>Laravel Backend Developer with 5+ years of experience building scalable web applications, RESTful APIs, ERP, SaaS, and eCommerce platforms. Experienced in Laravel, PHP, MySQL, Docker, Git, API integration, and performance optimization. Passionate about writing clean, maintainable code and delivering secure, scalable backend systems.</p>
-          <p><i class="fa fa-home fa-fw w3-margin-right w3-large w3-text-teal"></i>Narayanganj, Dhaka, Bangladesh</p>
-          <p><i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-teal"></i>flkamal2016@gmail.com</p>
-          <p><i class="fa fa-whatsapp fa-fw w3-margin-right w3-large w3-text-teal"></i>+8801868799280</p>
+    </section>
 
-          <hr>
+    <!-- Call to Action / Contact -->
+    <section id="contact" class="py-5 my-5 container">
+        <div class="contact-section p-5 p-lg-5 text-center position-relative overflow-hidden shadow-lg">
+            <div class="row justify-content-center position-relative z-1">
+                <div class="col-lg-9">
+                    <h2 class="fw-bold display-5 mb-3 text-white">Ready to Scale Your Next Big Project?</h2>
+                    <p class="text-muted lead mb-4" style="color: #94a3b8 !important;">
+                        Let's collaborate to build reliable, high-performance software tailored for your international business goals.
+                    </p>
+                    <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
+                        
+                        <!-- WhatsApp Button -->
+                        <a href="https://wa.me/8801868799280?text=Hi%20Kamal,%20I%20found%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" class="btn btn-success px-3 py-2 fs-6" style="background-color: #25D366; border-color: #25D366;">
+                            <i class="fab fa-whatsapp me-1"></i> WhatsApp
+                        </a>
+                        
+                        <!-- Email Button -->
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=flkamal2016@gmail.com&su=Project%20Inquiry%20via%20Portfolio&body=Hi%20Kamal,%20I%20want%20to%20hire%20you%20for%20my%20project." target="_blank" class="btn btn-primary-custom px-3 py-2 fs-6">
+                            <i class="fas fa-envelope me-1"></i> Hire via Email
+                        </a>
+                        
 
-          <p class="w3-large"><b><i class="fa fa-asterisk fa-fw w3-margin-right w3-text-teal"></i>Portfolio</b></p>
-          <p><i class="fa fa-briefcase fa-fw w3-margin-right w3-large w3-text-teal"></i><a href="https://github.com/devkamalhossen" target="_blank">Github</a> | 
-          <a href="https://gitlab.com/devkamalhossen" target="_blank">GitLab</a></p>
-
-		
-          <p><i class="fa fa-youtube fa-fw w3-margin-right w3-large w3-text-teal"></i>A Quick Overview:
-          <a href="https://www.youtube.com/@devkamalhossen" target="_blank">Youtube</a></p>
-		
-          <i><u style="color:#009688">Laravel:</u></i>
-
-			  <p><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>
-          <a href="https://asthaacademics.com/" target="_blank">API based SMS</a></p>
-
-			  <p><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>
-          <a href="https://ifxbit.com/en" target="_blank">Cryptocurrency</a></p>
-          
-                <p><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>
-          <a href="https://buzfi.com/" target="_blank">Advance Multi-Vendor E-Commerce</a></p>
-
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>API-based SaaS Inventory Management System (Ongoing)</b>
-<p>
-→ Multi-tenant SaaS architecture (multiple businesses under one system) <br>
-→ RESTful API development for inventory, sales & user management <br>
-→ Secure authentication & role-based access control <br>
-→ Real-time stock management & reporting system <br>
-→ Designed for scalability and third-party integration <br>
-</p>
-		
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i> Multi-Vendor eCommerce Platform</b>
-<p>
-	→ Laravel-based scalable eCommerce system <br>
-	→ AJAX filtering (brand, rating, price) without page reload <br>
-	→ Dynamic product loading with infinite scroll <br>
-	→ Category-wise product & brand filtering system <br>
-</p>
-		
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>Enterprise Resource Planning (ERP) System</b>
-<p>
-→ Modules: Inventory, Accounts, Sales & Reporting <br>
-→ Role-based user management (Admin, Staff) <br>
-→ Real-time data handling with optimized queries <br>
-</p>
-          
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>C&F Management System</b>
-<p>
-→ Shipment tracking, documentation & workflow system
-</p>
-        
-          
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>Restaurant Management System</b>
-<p>
-→ Order management, billing & table tracking <br>
-→ Kitchen & admin panel integration <br>
-</p>
-          
-          
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>Learning Management System (LMS)</b>
-<p>
-→ Course management, student enrollment <br>
-→ Video/content-based learning system <br>
-</p>
-			
-          
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>Hotel Booking System</b>
-<p>
-→ Room booking, availability check, pricing system <br>
-→ User-friendly booking flow <br>
-</p>
-			
-
-<b><i class="fa fa-hand-o-right fa-fw w3-margin-right w3-large w3-text-teal" aria-hidden="true"></i>Multi-Language News Portal</b>
-<p>
-→ Multi-language content management <br>
-→ Category-based news publishing system <br>
-</p>
-          
-          <br/>
-
-          <p class="w3-large w3-text-theme"><b><i class="fa fa-globe fa-fw w3-margin-right w3-text-teal"></i>Languages</b></p>
-          <p>Bangla</p>
-          <div class="w3-light-grey w3-round-xlarge">
-              <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:100%">Native</div>
-          </div>
-          <p>English</p>
-          <div class="w3-light-grey w3-round-xlarge">
-               <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:90%">Conversation</div>
-          </div>
-          <p>Hindi</p>
-          <div class="w3-light-grey w3-round-xlarge">
-              <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:50%">Chatting</div>
-          </div>
-          
-          <br>
-        
-          
+                        <!-- LinkedIn Button -->
+                        <a href="https://www.linkedin.com/in/devkamalhossen/" target="_blank" class="btn btn-outline-light px-3 py-2 fs-6">
+                            <i class="fab fa-linkedin me-1"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div><br>
+    </section>
 
-    <!-- End Left Column -->
-    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-white fs-5">Md. Kamal Hossen</p>
+            <p class="mb-3" style="color: #cbd5e1;">Senior Software Engineer Laravel | Over 5+ Years of Quality Project Deliveries</p>
+            <p class="mb-0">&copy; 2026 Md. Kamal Hossen. All Rights Reserved. Hosted on <a href="https://devkamalhossen.online/" class="text-success text-decoration-none">devkamalhossen.online</a></p>
+        </div>
+    </footer>
 
-    <!-- Right Column -->
-    <div class="w3-twothird">
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     
-      <div class="w3-container w3-card w3-white w3-margin-bottom">
-        <h2 class="w3-text-grey w3-padding-16"><i class="fa fa-suitcase fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>Work Experience</h2>
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="TZQ5_JlfWSSA9HW24XW1p";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
 
-		<div class="w3-container">
-          <h5 class="w3-opacity"><b>Laravel Backend Developer (Remote) / londaonline.com </b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>January 2025 – Present</h6>
-          <p>Company Location: Cyprus <br>
-			 Key/Responsibilities: <br>
-			👉 Working as a backend developer using Laravel framework, focusing on scalable and API-driven system architecture.
-			👉 Actively developing and maintaining RESTful APIs for multiple large-scale projects simultaneously.
-			👉 Contributing to a School Management System, handling modules such as student management, attendance, results, and role-based access control.
-			👉 Developing a SaaS-based Inventory Management System, including product management, stock tracking, order processing, and multi-tenant architecture.
-			👉 Designing and optimizing database structures (MySQL) for performance and scalability.
-			👉 Implementing authentication & authorization (JWT / Sanctum) for secure API access.
-			👉 Collaborating with frontend developers and mobile app (Flutter) teams to ensure smooth API integration.
-			👉 Writing clean, maintainable, and reusable code following MVC architecture and best practices.
-			👉Debugging, performance tuning, and improving system efficiency in production-level applications.
-			 <hr>
-        </div>
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>PHP Laravel Developer (Remote) / Easylearningbd.</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>1 Jan 2022 - Continuing</h6>
-          <p>Company Location: Dhaka, Uttara. <br>
-			 Key/Responsibilities: <br>
-			C&F apps project, eCommerce project create from scratch to done & old version POS bug fixing & delivery to customer with the updated version by Laravel. Create, develop, and support PHP Laravel Projects as per company requirements, 👉Create any Laravel website. 👉Application Development. 👉Database Management. 👉API Development. 👉Security. 👉Version Control. 👉Deployment. 👉Create API for Flutter app. 👉Backend development with bulk product CRUD. 👉Software Development: Designing, developing, and testing software applications to meet the needs of customers. 👉Team Collaboration: Working closely with the team to address technical challenges and contribute to the ongoing improvement of software development processes. 👉Platform Maintenance: Maintaining a multivendor e-commerce platform to ensure optimal functionality, usability, and performance. 👉Innovation & Integration: Assisting in identifying and integrating emerging technologies into the platform to enhance user experience and gain a competitive edge. 👉Security & Compliance: Implementing security measures and ensuring compliance with industry standards. 👉Cross-functional Collaboration: Collaborating with other departments to align technological strategies with business needs.</p>
-          <hr>
-        </div>
-        
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Laravel Developer / Bdtask Limited (A leading software company).</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>1 Jul 2021 - 31 Dec 2021</h6>
-          <p>Company Location: B-25, Mannan Plaza, 4th Floor Khilkhet, Dhaka-1229, Dhaka Division, Bangladesh <br>
-			 Department: Software Development  <br>
-			 Key/Responsibilities: <br>
-			 â€¢ âœ”Create any type of Laravel website. âœ”Multi-Authorization. âœ”Template mastering. âœ”Create different types of forms with validation. âœ”Module âœ”CRUD
-			</p>
-          <hr>
-        </div>
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Web developer, Jaago Foundation (Non-profit organization, corporate office) :</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>January 2020 to 30 June 2021.</h6>
-          <p>Company Location: House #57, Road #7B, Block #H, Banani, 1213 Dhaka, Dhaka Division, Bangladesh <br>
-			 Department: Software Development  <br>
-			 Key/Responsibilities: <br>
-    		✔Web app & website development for new campaigns.
-            ✔Existing website & web app maintenance and bug fixing.
-            ✔Payment method testing & integration.
-            ✔Mail-chimp maintenance.
-            ✔Email template creation for event.
-            ✔SPA creation for event.
-            ✔Deploy on Digital-Ocean cloud server.
-            ✔Create, develop & support Projects as per company requirements,
-			</p>
-          <hr>
-        </div>
-         
-      
-      </div>
-      
-      	  <div class="w3-container w3-card w3-white  w3-margin-bottom">
-        <h2 class="w3-text-grey w3-padding-16"><i class="fa fa-certificate fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>Training Summary:</h2>
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Advance Laravel & API Development </b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2021</h6>
-          <p>Udemy</p>
-           <p>Laravel & RESTful API Course with Complete Inventory Management System, Advance multilanguage News Portal & Multivendor E-Commerce Project.</p>
-          <hr>
-        </div>
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Web App Development PHP/Laravel </b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2019</h6>
-          <p>BASIS, Institute of Technology & Management (BITM), Dhaka.</p>
-          <p>Was created Stack Overflow project Laravel based & Govt. Project with html,css,bootstrap, jquery based.</p>
-          <hr>
-        </div>
-        
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Govt. Certified Web Designer </b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2019</h6>
-          <p>Bangladesh Technical Education Board  (CBT&A), Dhaka</p>
-          <p>Was created Govt. Project on html,css,bootstrap, jquery based.</p>
-          <hr>
-        </div>
-        
     
-      </div>
-
-      <div class="w3-container w3-card w3-white">
-        <h2 class="w3-text-grey w3-padding-16"><i class="fa fa-certificate fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>Education</h2>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Govt.Titumir College (Under of DU)</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2016 - 2019</h6>
-          <p>Bachelor of Social Science (BSS)   </p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Institute of Science and Technology</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2016 - 2018</h6>
-          <p>Diploma in Computer Science & Application (DCSA)</p>
-          <hr>
-        </div>
-      </div>
-	  
-
-
-    <!-- End Right Column -->
-    </div>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
     
-  <!-- End Grid -->
-  </div>
-  
-  <!-- End Page Container -->
-</div>
+        document.addEventListener('keydown', function (e) {
+            // F12 Key
+            if (e.key === 'F12') {
+                e.preventDefault();
+            }
+            // Ctrl + Shift + I (Inspect)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+            }
+            // Ctrl + Shift + J (Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+            }
+            // Ctrl + Shift + C (Select Element)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+            }
+            // Ctrl + U (View Source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+            }
+            // Ctrl + S (Save Page)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+            }
+        });
+    </script>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        
+        // When the user scrolls down 300px from the top, show the button
+        window.onscroll = function () {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+        };
+        
+        // When the user clicks on the button, scroll to the top of the document smoothly
+        backToTopBtn.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
 
-<footer class="w3-container w3-teal w3-center w3-margin-top">
-  <p>This CV is intended for job application purposes only. Please do not share or distribute without consent.</p>
-  <a href="https://www.linkedin.com/in/devkamalhossen/" target="_blank"><i class="fa fa-linkedin w3-hover-opacity"></i> </a>
- <a href="https://www.facebook.com/devkamalhossen" target="_blank"> <i class="fa fa-facebook-official w3-hover-opacity"></i></a>
- <a href="https://www.instagram.com/flkamal2016/" target="_blank"> <i class="fa fa-instagram w3-hover-opacity"></i></a>
-  <a href="https://www.quora.com/profile/Kamal-Hossen-30" target="_blank"><i class="fa fa-quora w3-hover-opacity" target="_blank"></i></a>
-  <a href="https://twitter.com/kamal06062193" target="_blank"><i class="fa fa-twitter w3-hover-opacity"></i> </a>
-  <a href="https://stackoverflow.com/" target="_blank"><i class="fa fa-stack-overflow w3-hover-opacity"></i> </a>
-  
-  <p>Powered by <a href="https://www.youtube.com/@devkamalhossen" target="_blank">devkamalhossen</a></p>
-</footer>
 
 </body>
 </html>
